@@ -1,6 +1,8 @@
 The following things should be checked interactively for the next release 0.99. 
 Furthermore the nightly builds should indicate no errors for all supported architectures.
 
+**Note**: The example files are located in the Hets-lib repository which will be shortly migrated to github
+
 * check if all nodes can be proven for: 
 ```
 hets -g -A Calculi/Space/RCCVerification.het
