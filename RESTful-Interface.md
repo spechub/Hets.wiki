@@ -1,7 +1,5 @@
 This is a RESTful Interface for communicating with Hets.
 
-(see http://en.wikipedia.org/wiki/Query_string for corrections)
-
 ## general idea
  * see https://github.com/ontohub/ontohub/wiki/Distributed-RESTful-services
  * stateless communication, with possibility to cache the state in memory or on disk
@@ -10,7 +8,9 @@ This is a RESTful Interface for communicating with Hets.
 
 ### the interface
  * GET /filetype/`coded-iri`. Determine in a lightweight and fast way the file type of `coded-iri`.
- * GET /dg/`coded-iri`/`command-list`/`options`. Output the DG as DGXML, after the DG commands in `command-list` have been applied. (Commands in `command-list` are separated by slashes.) The DG contains IRIs for the individual specs and symbols. For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but are still simple names. For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri` and `command-list` in a similar way to set up a DG. The `options` are similar to the hets line options.
+(example http://pollux.informatik.uni-bremen.de:8000/filetype/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl)
+ * GET /dg/`coded-iri`/`command-list`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. (Commands or flags in `command-list` are separated by slashes.) The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri` and `command-list` in a similar way to set up a DG.
+
  * GET /translate/`coded-iri`/`command-list`?node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translate one or all nodes yet (without proving or consistency-checking).
  * GET /provers/`coded-iri`/`command-list`?node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
  * GET /prove/`coded-iri`/`command-list`?node=`iri`&prover=`name`&translation=`iri`&timeout=`secs`&include=true. Call the given prover (or the first one if not given) on the given node (or all nodes, if non is given) using the given (or first) comorphism and the other optional parameters. Previously proven theorems are not included by default as axioms, unless include=true is specified.
