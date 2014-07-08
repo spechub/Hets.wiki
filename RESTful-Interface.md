@@ -9,7 +9,38 @@ This is a RESTful Interface for communicating with Hets.
 ### the interface
  * GET /filetype/`coded-iri`. Determine in a lightweight and fast way the file type of `coded-iri`.
 (example http://pollux.informatik.uni-bremen.de:8000/filetype/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl)
- * GET /dg/`coded-iri`/`command-list`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. (Commands or flags in `command-list` are separated by slashes.) The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri` and `command-list` in a similar way to set up a DG.
+ * GET /dg/`coded-iri`/`command-list`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri` and `command-list` in a similar way to set up a DG. 
+
+  * Commands or flags in `command-list` are separated by slashes. The possible commands are those listed under "commands:" for http://pollux.informatik.uni-bremen.de:8000/Basic/Numbers.casl
+   * auto
+   * glob-decomp
+   * global-subsume
+   * loc-decomp
+   * local-infer
+   * comp
+   * comp-new
+   * cons
+   * hide-thm
+   * thm-hide
+   * compute-colimit
+   * compute-normal-form
+   * triangle-cons
+   * freeness
+   * importing
+   * disjoint-union
+   * renaming
+   * hiding
+   * heterogeneity
+   * qualify-all-names
+  * The possible flags in `command-list` are those from the command line:
+   * just-structured
+   * unlit
+   * relative-positions
+   * full-signatures
+   * full-theories
+   * recursive
+   * apply-automatic-rule
+   * normal-form
 
  * GET /translate/`coded-iri`/`command-list`?node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translate one or all nodes yet (without proving or consistency-checking).
  * GET /provers/`coded-iri`/`command-list`?node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
