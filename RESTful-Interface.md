@@ -7,9 +7,12 @@ This is a RESTful Interface for communicating with Hets.
  * for the dg calculus actions, Hets should output the newly added nodes and edges (but probably not the intermediate ones that are not really needed...), plus the proof dependencies between them
 
 ### the interface
+ * GET /version. Show version of hets.
+(example http://pollux.informatik.uni-bremen.de:8000/version)
+
  * GET /filetype/`coded-iri`. Determine in a lightweight and fast way the file type of `coded-iri`.
 (example http://pollux.informatik.uni-bremen.de:8000/filetype/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl)
- * GET /dg/`coded-iri`/`command-list`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri` and `command-list` in a similar way to set up a DG. 
+ * GET /dg/`coded-iri`/`command-list`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri` and `command-list` in a similar way to set up a DG.
 
   * Commands or flags in `command-list` are separated by slashes. The possible commands are those listed under "commands:" for http://pollux.informatik.uni-bremen.de:8000/Basic/Numbers.casl
    * auto
@@ -51,9 +54,9 @@ This is a RESTful Interface for communicating with Hets.
 ## old interface
 
  * GET /dir/`dir`. List folder `dir` from repository. Returns a list of filenames for use with graph
- * GET /hets-lib/`file`?`format`. Get the development graph of file `file`. Returns the graph as svg, xml or dot (depending on `format`), where all nodes and edges have been annotated with their ids. (Also class names or other information needs to be added to SVG). A special format is also "session" that is just a number to access the graph later. 
+ * GET /hets-lib/`file`?`format`. Get the development graph of file `file`. Returns the graph as svg, xml or dot (depending on `format`), where all nodes and edges have been annotated with their ids. (Also class names or other information needs to be added to SVG). A special format is also "session" that is just a number to access the graph later.
  * GET /libraries/`coded-iri`/development_graph?format=`f`. Two output formats: (1) just list of nodes and links with their IRIs, (2) whole DG. For now, the interface is synchronous; later on, also an asynchronous answer may be given "please call later". There is no session id. The DG contains IRIs for the individual specs and symbols. for HetCASL, the IRI is `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name`. For DOL, IRIs are determined by DOL's prefixing mechanism. Optionally, rettrieve DG for a specific session
- * POST /libraries/`coded-iri`/sessions create a new proof session for development graph of `coded-iri`, like current GET command, answer: 201 and location header (=path on server) including the session id.  
+ * POST /libraries/`coded-iri`/sessions create a new proof session for development graph of `coded-iri`, like current GET command, answer: 201 and location header (=path on server) including the session id.
  * GET /sessions/`id`?format=`f` get proof state of session `id` as a DG
  * efficiency: Hets is provided with caching option, namely one caching location in the file system. The file system should be used as a cache for IRIs, e.g. `path-to-cache`/`sha256sum-of-iri`. Clients of Hets should use the same caching mechanism.
  * GET /menus. Get menu structure. Returns a list of triples (XQuery, displayname, action). Actions are node, theory, edge, proveform... and correspond to actions in the Hets development graph menus, and also to actions in this interface. Generally, these should be actions of type GET `file`?action_name&id=`id`, that is, the parameters are always the current file and the current (node or edge) id. XQuery can also be "" to denote a global action or "/" to be a menu entry global to the current development graph.
