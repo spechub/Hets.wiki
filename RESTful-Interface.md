@@ -44,6 +44,7 @@ This is a RESTful Interface for communicating with Hets.
     * (apply-automatic-rule) prefer command "auto"
     * (normal-form) prefer command "compute-normal-form"
   * The possible `options` are the long options from the command line (see "hets --help"). Several `options` are separated by ampersands. An option argument is given (as on the command line) following the equal sign (i.e. ?access-token=TOKEN). The leading two dashes of long options must be omitted in query strings. For simple options it is possible to write i.e. "full-theories=on", but "=on" should be omitted as it is not possible to switch off a flag. Not all options make sense and will be ignored or are forbidden. A particular case is "translation" that is ignored as option but used in queries for prover invocations. (The order of value pairs in query strings does not matter.)
+  * from hets version 1407264924 onwards the option ?format=json is supported
 
  * GET /translate/`coded-iri`/`command-list`?`options`&node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translate one or all nodes yet (without proving or consistency-checking).
  * GET /provers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
