@@ -48,7 +48,15 @@ This is a RESTful Interface for communicating with Hets.
 
  * GET /translations/`coded-iri`/`command-list`?`options`&node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translations one or all nodes yet (without proving or consistency-checking). (NOTE: The command `translations` was `translate` in previous versions of Hets)
  * GET /provers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
- * GET /prove/`coded-iri`/`command-list`?`options`&node=`iri`&prover=`name`&translation=`iri`&timeout=`secs`&include=true. Call the given prover (or the first one if not given) on the given node (or all nodes, if non is given) using the given (or first) comorphism and the other optional parameters. Previously proven theorems are not included by default as axioms, unless include=true is specified.
+ * POST /prove/`coded-iri`/`command-list` with the following options in the request body:
+  * the above-mentioned `options`
+  * `node` an IRI
+  * `theorems` a comma separated list of goals to prove. If given, this requires `node` to be set.
+  * `axioms` a comma separated list of axioms to use for the proof
+  * `translation` the comorphism to use to translate to the target logic
+  * `prover` the prover to use
+  * `timeout` in seconds
+  * `include` (with value `true` or `false`) to include previously proven theorems
  * GET /consistency-checkers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get consistency checkers for the node `iri` (or all nodes' consistency checkers, if no `iri` is given). If translation is given, give those consistency checkers available after translation.
  * GET /consistency-check/`coded-iri`/`command-list`?`options`&node=`iri`&consistency-checker=`name`&translation=`iri`&timeout=`secs`. Call the given consistency checker (or the first one if not given) on the given node (or all nodes, if non is given) using the given (or first) comorphism and the other optional parameters.
 
