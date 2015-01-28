@@ -51,13 +51,34 @@ This is a RESTful Interface for communicating with Hets.
  * POST /prove/`coded-iri`/`command-list` with the following options in the request body:
   * the above-mentioned `options`
   * `node` an IRI
-  * `theorems` a comma separated list of goals to prove. If given, this requires `node` to be set.
-  * `axioms` a comma separated list of axioms to use for the proof
+  * `theorems` a list of goals to prove. If given, this requires `node` to be set.
+  * `axioms` a list of axioms to use for the proof
   * `translation` the comorphism to use to translate to the target logic
   * `prover` the prover to use
   * `timeout` in seconds
-  * `include` (with value `true` or `false`) to include previously proven theorems
- * GET /consistency-checkers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get consistency checkers for the node `iri` (or all nodes' consistency checkers, if no `iri` is given). If translation is given, give those consistency checkers available after translation.
+  * `include` (with value `true` or `false`) to include previously proven theorems as axioms for further theorems in the same request
+  * `includeDetails` (default: `true`) boolean to include the proof details in the response
+  * `includeProof` (default: `true`) boolean to include the prover output in the response
+The request body is expected to have the json format. Some sample requests are:
+```sh
+curl -X POST -H "Content-Type: application/json" -d '{"format": "xml"}' http://localhost:8000/prove/http%3A%2F%2Fdevelop.ontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
+curl -X POST -H "Content-Type: application/json" -d '{"format": "json", "axioms": ["irreflexive", "transitive"], "theorems": ["asymmetric"], "node": "strict_partial_order", "includeProof": "false"}' http://localhost:8000/prove/http%3A%2F%2Fdevelop.ontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
+```
+The response is either formatted in XML (default) or JSON and contains
+  * information on each node with proven theorems
+    * node name
+    * proof goals that hets worked on
+      * goal name
+      * result of the proof attempt
+      * details (optional)
+      * used prover
+      * used tactic script
+      * the proof tree
+      * time taken on the proof (different formats)
+      * axioms used
+      * the prover output (optional)
+
+* GET /consistency-checkers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get consistency checkers for the node `iri` (or all nodes' consistency checkers, if no `iri` is given). If translation is given, give those consistency checkers available after translation.
  * GET /consistency-check/`coded-iri`/`command-list`?`options`&node=`iri`&consistency-checker=`name`&translation=`iri`&timeout=`secs`. Call the given consistency checker (or the first one if not given) on the given node (or all nodes, if non is given) using the given (or first) comorphism and the other optional parameters.
 
 ## old interface
