@@ -59,6 +59,7 @@ This is a RESTful Interface for communicating with Hets.
   * `include` (with value `true` or `false`) to include previously proven theorems as axioms for further theorems in the same request
   * `includeDetails` (default: `true`) boolean to include the proof details in the response
   * `includeProof` (default: `true`) boolean to include the prover output in the response
+
 The request body is expected to have the json format. Some sample requests are:
 ```sh
 curl -X POST -H "Content-Type: application/json" -d '{"format": "xml"}' http://localhost:8000/prove/http%3A%2F%2Fdevelop.ontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
