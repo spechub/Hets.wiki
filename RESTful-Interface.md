@@ -8,7 +8,7 @@ This is a RESTful Interface for communicating with Hets.
 
 ### the interface
  * GET /version. Show version of hets.
-(example http://pollux.informatik.uni-bremen.de:8000/version)
+(example http://rest.hets.eu/version)
 
  * GET /filetype/`coded-iri`. Determine in a lightweight and fast way the file type of `coded-iri`.
 (example http://pollux.informatik.uni-bremen.de:8000/filetype/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl)
