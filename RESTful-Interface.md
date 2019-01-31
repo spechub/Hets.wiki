@@ -82,6 +82,59 @@ The response is either formatted in XML (default) or JSON and contains
 * GET /consistency-checkers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get consistency checkers for the node `iri` (or all nodes' consistency checkers, if no `iri` is given). If translation is given, give those consistency checkers available after translation.
  * GET /consistency-check/`coded-iri`/`command-list`?`options`&node=`iri`&consistency-checker=`name`&translation=`iri`&timeout=`secs`. Call the given consistency checker (or the first one if not given) on the given node (or all nodes, if non is given) using the given (or first) comorphism and the other optional parameters.
 
+more on proving
+* POST `/prove/coded-iri/command-list` is for invoking a prover on a proof goal. It accepts the following request body
+    ```text
+    {
+      "format": "json", // or "xml" or "db" //optional
+      "goals": [ // required
+        {
+          "node": "Nat__E1", // required
+          "conjecture": "ga_comm___+__", // optional, if left out, every conjecture will be proved on its own with this configuration
+          "reasonerConfiguration": { // required
+            "timeLimit": 10, // seconds // required
+            "reasoner": "EProver" // optional
+          },
+          "premiseSelection": { // optional
+            "kind": "manual", // or "sine" // required
+            "manualPremises": ["Ax1", "Ax2"], // required if kind is "manual"
+            "sineDepthLimit": 5, // optional (default: unlimited)
+            "sineTolerance": 1.7, // optional (default: 1.0)
+            "sinePremiseNumberLimit": 50 // optional (default: unlimited)
+          },
+          "useTheorems": true, // use previously proven goals as axioms // optional (default: true)
+          "printDetails": true, // print details of the proof in xml/json output // optional (default: true)
+          "printProof": true // print the prover output in xml/json output // optional (default: true)
+        }
+      ]
+    }
+    ```
+    Example call with curl:
+    ```text
+    curl -X POST -H "Content-Type: application/json" -d '{"format": "db", "goals": [{"node": "Nat__E1", "conjecture": "ga_comm___+__", "reasonerConfiguration": {"timeLimit": 10, "reasoner": "EProver"}, "premiseSelection": {"kind": "sine", "sineDepthLimit": 2, "sineTolerance": 1, "sinePremiseNumberLimit": 50}}]}' "localhost:8000/consistency-check/$(urlencode $HETS_LIB/Basic/Numbers.casl)/auto/full-theories/full-signatures?hets-libdirs=$(urlencode $HETS_LIB)"
+    ```
+* POST `/consistency-check/coded-iri/command-list` is for invoking a consistency-checker on a node. It accepts the following request body
+    ```text
+    {
+      "format": "json", // or "xml" or "db" //optional
+      "goals": [ // required
+        {
+          "node": "Nat__E1", // required
+          "reasonerConfiguration": { // required
+            "timeLimit": 10, // seconds // required
+            "reasoner": "darwin" // optional
+          },
+          "useTheorems": true, // use previously proven goals as axioms // optional (default: true)
+        }
+      ]
+    }
+    ```
+    Example call with curl:
+    ```text
+    curl -X POST -H "Content-Type: application/json" -d '{"format": "db", "goals": [{"node": "Nat__E1", "reasonerConfiguration": {"timeLimit": 10}}]}' "localhost:8000/prove/$(urlencode $HETS_LIB/Basic/Numbers.casl)/auto/full-theories/full-signatures?hets-libdirs=$(urlencode $HETS_LIB)"
+    ```
+
+
 ## old interface
 
  * GET /dir/`dir`. List folder `dir` from repository. Returns a list of filenames for use with graph
