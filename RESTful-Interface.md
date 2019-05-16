@@ -13,61 +13,60 @@ This is a RESTful Interface for communicating with Hets.
  * GET /filetype/`coded-iri`. Determine in a lightweight and fast way the file type of `coded-iri`.
 (example http://rest.hets.eu/filetype/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl)
  * GET /dg/`coded-iri`/`command-list`?`options`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri`, `command-list`, and `option` in a similar way to set up a DG.
-  * Commands or flags in `command-list` are separated by slashes. The possible commands are those listed under "commands:" for http://rest.hets.eu/Basic/Numbers.casl
-    * auto
-    * glob-decomp
-    * global-subsume
-    * loc-decomp
-    * local-infer
-    * comp
-    * comp-new
-    * cons
-    * hide-thm
-    * thm-hide
-    * compute-colimit
-    * compute-normal-form
-    * triangle-cons
-    * freeness
-    * importing
-    * disjoint-union
-    * renaming
-    * hiding
-    * heterogeneity
-    * qualify-all-names
-  * The possible flags in `command-list` are those from the command line. This feature may be deprecated in the future since flags can also be given as part of the query string in `options` (separated by "&").
-    * just-structured
-    * unlit
-    * relative-positions
-    * full-signatures
-    * full-theories
-    * recursive (does not make much sense)
-    * (apply-automatic-rule) prefer command "auto"
-    * (normal-form) prefer command "compute-normal-form"
-  * The possible `options` are the long options from the command line (see "hets --help"). Several `options` are separated by ampersands. An option argument is given (as on the command line) following the equal sign (i.e. ?access-token=TOKEN). The leading two dashes of long options must be omitted in query strings. For simple options it is possible to write i.e. "full-theories=on", but "=on" should be omitted as it is not possible to switch off a flag. Not all options make sense and will be ignored or are forbidden. A particular case is "translation" that is ignored as option but used in queries for prover invocations. (The order of value pairs in query strings does not matter.)
-  * from hets version 1407264924 onwards the option ?format=json is supported (example http://rest.hets.eu/dg/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl?format=json)
+   * Commands or flags in `command-list` are separated by slashes. The possible commands are those listed under "commands:" for http://rest.hets.eu/Basic/Numbers.casl
+     * auto
+     * glob-decomp
+     * global-subsume
+     * loc-decomp
+     * local-infer
+     * comp
+     * comp-new
+     * cons
+     * hide-thm
+     * thm-hide
+     * compute-colimit
+     * compute-normal-form
+     * triangle-cons
+     * freeness
+     * importing
+     * disjoint-union
+     * renaming
+     * hiding
+     * heterogeneity
+     * qualify-all-names
+   * The possible flags in `command-list` are those from the command line. This feature may be deprecated in the future since flags can also be given as part of the query string in `options` (separated by "&").
+     * just-structured
+     * unlit
+     * relative-positions
+     * full-signatures
+     * full-theories
+     * recursive (does not make much sense)
+     * (apply-automatic-rule) prefer command "auto"
+     * (normal-form) prefer command "compute-normal-form"
+   * The possible `options` are the long options from the command line (see "hets --help"). Several `options` are separated by ampersands. An option argument is given (as on the command line) following the equal sign (i.e. ?access-token=TOKEN). The leading two dashes of long options must be omitted in query strings. For simple options it is possible to write i.e. "full-theories=on", but "=on" should be omitted as it is not possible to switch off a flag. Not all options make sense and will be ignored or are forbidden. A particular case is "translation" that is ignored as option but used in queries for prover invocations. (The order of value pairs in query strings does not matter.)
+   * from hets version 1407264924 onwards the option ?format=json is supported (example http://rest.hets.eu/dg/https%3a%2f%2fsvn-agbkb.informatik.uni-bremen.de%2fHets-lib%2ftrunk%2fBasic%2fNumbers.casl?format=json)
 
  * GET /translations/`coded-iri`/`command-list`?`options`&node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translations one or all nodes yet (without proving or consistency-checking). (NOTE: The command `translations` was `translate` in previous versions of Hets)
  * GET /provers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
- * POST /prove/`coded-iri`/`command-list` with the following options in the request body:
-  * the above-mentioned `options`
-  * `node` an IRI
-  * `theorems` a list of goals to prove. If given, this requires `node` to be set.
-  * `axioms` a list of axioms to use for the proof
-  * `translation` the comorphism to use to translate to the target logic
-  * `prover` the prover to use
-  * `timeout` in seconds
-  * `include` (with value `true` or `false`) to include previously proven theorems as axioms for further theorems in the same request
-  * `includeDetails` (default: `true`) boolean to include the proof details in the response
-  * `includeProof` (default: `true`) boolean to include the prover output in the response
-
-The request body is expected to have the json format. Some sample requests are:
-```sh
+ * POST /prove/`coded-iri`/`command-list` with
+   * the following options in the request body:
+     * the above-mentioned `options`
+     * `node` an IRI
+     * `theorems` a list of goals to prove. If given, this requires `node` to be set.
+     * `axioms` a list of axioms to use for the proof
+     * `translation` the comorphism to use to translate to the target logic
+     * `prover` the prover to use
+     * `timeout` in seconds
+     * `include` (with value `true` or `false`) to include previously proven theorems as axioms for further theorems in the same request
+     * `includeDetails` (default: `true`) boolean to include the proof details in the response
+     * `includeProof` (default: `true`) boolean to include the prover output in the response
+   * The request body is expected to have the json format. Some sample requests are: ```sh
 curl -X POST -H "Content-Type: application/json" -d '{"format": "xml"}' http://localhost:8000/prove/http%3A%2F%2Fdevelop.ontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
 curl -X POST -H "Content-Type: application/json" -d '{"format": "json", "axioms": ["irreflexive", "transitive"], "theorems": ["asymmetric"], "node": "strict_partial_order", "includeProof": "false"}' http://localhost:8000/prove/http%3A%2F%2Fdevelop.ontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
 ```
-The response is either formatted in XML (default) or JSON and contains
-  * information on each node with proven theorems
-    * node name
+   * The response is either formatted in XML (default) or JSON and contains
+    * information on each node with proven theorems
+      * node name
     * proof goals that hets worked on
       * goal name
       * result of the proof attempt
