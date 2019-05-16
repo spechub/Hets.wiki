@@ -11,7 +11,7 @@
 
  * GET /filetype/`coded-iri`. Determine in a lightweight and fast way the file type of `coded-iri`.
 (example http://rest.hets.eu/filetype/https%3a%2f%2fontohub.org%2fhets-lib%2fBasic%2fNumbers.casl)
- * GET /dg/`coded-iri`/`command-list`?`options`. Output the DG as DGXML, considering the DG commands or command line flags in `command-list`. The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri`, `command-list`, and `option` in a similar way to set up a DG.
+ * GET /dg/`coded-iri`/`command-list`?`options`. Output the development graph (DG) as DGXML, considering the DG commands or command line flags in `command-list`. The DGXML contains IRIs for the individual specs and symbols. (For HetCASL, the IRIs should be `library-iri`?`spec-name` resp. `library-iri`?`spec-name`?`symbol-name` but they are still simple names.) For DOL, IRIs are determined by DOL's prefixing mechanism. All the subsequent methods also use the parameters `coded-iri`, `command-list`, and `option` in a similar way to set up a DG.
    * Commands or flags in `command-list` are separated by slashes. The possible commands are those listed under "commands:" for http://rest.hets.eu/Basic/Numbers.casl
      * auto
      * glob-decomp
@@ -44,7 +44,8 @@
      * (normal-form) prefer command "compute-normal-form"
    * The possible `options` are the long options from the command line (see "hets --help"). Several `options` are separated by ampersands. An option argument is given (as on the command line) following the equal sign (i.e. ?access-token=TOKEN). The leading two dashes of long options must be omitted in query strings. For simple options it is possible to write i.e. "full-theories=on", but "=on" should be omitted as it is not possible to switch off a flag. Not all options make sense and will be ignored or are forbidden. A particular case is "translation" that is ignored as option but used in queries for prover invocations. (The order of value pairs in query strings does not matter.)
    * from hets version 1407264924 onwards the option ?format=json is supported (example http://rest.hets.eu/dg/https%3a%2f%2fontohub.org%2fhets-lib%2fBasic%2fNumbers.casl?format=json)
-
+ * GET /theory/`coded-iri`/?node=`number`&`options`. Output the theory of a node in the development graph (DG) 
+   * The possible `options` include translation=`translation` and format=xml, format=json, format=text or format=dol
  * GET /translations/`coded-iri`/`command-list`?`options`&node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translations one or all nodes yet (without proving or consistency-checking). (NOTE: The command `translations` was `translate` in previous versions of Hets)
  * GET /provers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
  * POST /prove/`coded-iri`/`command-list` with
