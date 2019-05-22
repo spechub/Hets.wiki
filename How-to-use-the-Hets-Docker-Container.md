@@ -1,4 +1,4 @@
-# How to start the Hets Docker Container
+## How to start the Hets Docker Container
 _Status 22.05.2019_
 
 __Disclaimer:__ the used Docker files are __not__ merged into the master branch yet, they can be found on the 1867-dockerfile branch.
