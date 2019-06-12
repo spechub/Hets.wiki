@@ -1,14 +1,36 @@
-## How to start the Hets Docker Container
-_Status 22.05.2019_
+_Status 12.06.2019_
 
 __Disclaimer:__ the used Docker files are __not__ merged into the master branch yet, they can be found on the 1867-dockerfile branch.
 
-## Installation
-Docker and docker-compose must be installed to operate the Docker Containers for Hets and Postgres:
-* To install Docker CE (Community Edition) simply follow the instructions for Ubuntu: https://docs.docker.com/install/linux/docker-ce/ubuntu/.
-* To install docker compose follow these instructions: https://docs.docker.com/compose/install/.
+-------
 
-## Starting the containers
+There are two options to use the Hets Docker Container:
+1. Use a standalone Hets Docker Container, this is just the hets-server executable running in a Docker environment
+2. Use a Hets Docker Container with a PostgreSQL database running aswell
+
+For both options Docker CE (Community Edition) must be installed on your system, please follow the instructions for your operating system: https://docs.docker.com/install/
+
+## Hets standalone container
+To use Hets as a standalone container you need to pull the container from [Docker hub](https://hub.docker.com/r/spechub2/hets) first:
+```
+docker pull spechub2/hets
+```
+### Starting the container
+To start the container exectute the following command. This starts the container and creates a bind mount to a folder called _hets\_data_ in your current working directory. For this to work you need to create this directory first otherwise starting the container will fail:
+```
+docker run -d \
+-p 8000:8000 \
+--mount type=bind,source=$PWD/hets_data,target=/data/host/ \
+spechub:hets-server
+```
+Hets is now running as a server with port 8000 exposed to the host. REST calls are now possible.
+
+## Hets container with a PostgreSQL database
+__Note__: this part is not finished yet!
+
+To use this variant of Hets you need to install _docker-compose_ on your system, please follow the installation instructions for your operating system: https://docs.docker.com/compose/install/
+
+### Starting the containers
 _Tested on commit 9db5d1c6a, branch 1867-dockerfile_
 
 To start the containers, the containers must be built, normally this is possible directly via the Hets Dockerfile, the Hets container can also be built as a standalone. For postgres the Postgres 11.2-alpine image of Docker Hub is used.
@@ -19,7 +41,7 @@ When the containers have been started, hets-server is accessible via port 8000 o
 
 Since there are currently problems with the bind mount, the data in the Postgres Container is not persistent yet.
 
-### Useful commands
+## Useful commands
 * `./run-docker` to start the container with possibly previous build (press 'y')
 * `docker ps` to check if the containers are running
 * `docker-compose down` to shut down the containers
