@@ -16,7 +16,15 @@ To use Hets as a standalone container you need to pull the container from [Docke
 docker pull spechub2/hets
 ```
 ### Starting the container
-To start the container exectute the following command. This starts the container and creates a bind mount to a folder called _hets\_data_ in your current working directory. For this to work you need to create this directory first otherwise starting the container will fail:
+To start the container execute the following commands.
+
+First create a directory called `hets_data` in your current working directory otherwise starting the container will fail:
+```
+mkdir hets_data
+```
+Starting the container creates a bind mount to _hets\_data_ in your current working directory.
+
+Execute the following command to start the container:
 ```
 docker run -d \
 -p 8000:8000 \
@@ -26,6 +34,10 @@ docker run -d \
 spechub2/hets:latest
 ```
 Hets is now running as a server with port 8000 exposed to the host. REST calls are now possible.
+
+A graphical user interface (GUI) is reachable in your browser under the address: http://localhost:8000
+
+### Stoping the container
 
 To shutdown the container run:
 ```
