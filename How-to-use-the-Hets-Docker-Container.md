@@ -28,7 +28,7 @@ Execute the following command to start the container:
 ```
 docker run -d \
 -p 8000:8000 \
---mount type=bind,source=$PWD/hets_data,target=/data/host/ \
+--mount type=bind,source=$PWD/hets_data,target=/data/ \
 --name="hets_docker_container" \
 --rm \
 spechub2/hets:latest
