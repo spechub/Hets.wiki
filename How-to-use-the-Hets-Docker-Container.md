@@ -37,7 +37,7 @@ Hets is now running as a server with port 8000 exposed to the host. [REST calls]
 
 A graphical user interface (GUI) is reachable in your browser under the address: http://localhost:8000
 
-### Stoping the container
+### Stopping the container
 
 To shutdown the container run:
 ```
