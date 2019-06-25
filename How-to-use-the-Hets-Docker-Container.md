@@ -33,6 +33,8 @@ docker run -d \
 --rm \
 spechub2/hets:latest
 ```
+(Actually, you can replace `$PWD/hets_data` with any folder of your convenience.)
+
 Hets is now running as a server with port 8000 exposed to the host. [REST calls](https://github.com/spechub/Hets/wiki/RESTful-Interface) are now possible.
 
 A graphical user interface (GUI) is reachable in your browser under the address: http://localhost:8000
