@@ -1,4 +1,4 @@
-_Status 12.06.2019_
+_Status 04.07.2019_
 
 __Disclaimer:__ the used Docker files are __not__ merged into the master branch yet, they can be found on the 1867-dockerfile branch.
 
@@ -47,24 +47,75 @@ docker stop hets_docker_container
 ```
 
 ## 2. Hets container with a PostgreSQL database
-__Note__: this part is not finished yet!
 
 To use this variant of Hets you need to install _docker-compose_ on your system, please follow the installation instructions for your operating system: https://docs.docker.com/compose/install/
 
-### Starting the containers
-_Tested on commit 9db5d1c6a, branch 1867-dockerfile_
+Two images will be used, one image for the Hets container and one for the PostgreSQL container. Both are automatically pulled from Docker Hub if not available on your system.
 
-To start the containers, the containers must be built, normally this is possible directly via the Hets Dockerfile, the Hets container can also be built as a standalone. For postgres the Postgres 11.2-alpine image of Docker Hub is used.
+### Prepare and start the containers
 
-To start both containers, docker-compose is used in the Hets/Docker folder, `run-docker` can be executed, the script asks if the containers should be built and then starts the containers in detached mode. The Dockerfile in the same directory is used to build the Hets image.
+__Note__: All docker-compose commands __must__ be executed in the directory with the `docker-compose.yml` file.
 
-When the containers have been started, hets-server is accessible via port 8000 of the host.
+#### Prepare the launch directory
 
-Since there are currently problems with the bind mount, the data in the Postgres Container is not persistent yet.
+A `docker-compose.yml` file has been created and can be found in the Hets Repository under [Docker/docker-compose.yml](https://github.com/spechub/Hets/blob/1867-dockerfile/Docker/docker-compose.yml).
+
+Place it in the directory in which you wish to start the containers. In this directory needs to be a directory `hets_data` working in the same way like the [standalone Hets Container](https://github.com/spechub/Hets/wiki/How-to-use-the-Hets-Docker-Container/#1-hets-standalone-container).
+
+#### Configuring the docker-compose.yml
+
+Before starting you need to define where the secret files containing the PostgreSQL username and passwords.
+
+This can be configured in the `docker-compose.yml`:
+
+```
+secrets:
+  db_password:
+    file: {path-to-your-postgres-password-file}
+  db_username:
+    file: {path-to-your-postgres-username-file}
+```
+Replace the corresponding section in the example file with the paths pointing to the files, the paths can be absolute or relative.
+
+Each file must only contain the corresponding information (like the PostgreSQL password).
+
+#### Starting the containers
+
+To start up both containers in detached mode run the following command:
+```
+docker-compose up -d
+```
+
+Hets is now running as a server with port 8000 exposed to the host. [REST calls](https://github.com/spechub/Hets/wiki/RESTful-Interface) are now possible.
+
+A graphical user interface (GUI) is reachable in your browser under the address: http://localhost:8000
+
+### Stopping the containers
+
+To shutdown the containers run:
+```
+docker-compose down
+```
+
+### Backup and restore the PostgreSQL database
+#### Backup
+The PostgreSQL container uses a [Docker volume](https://docs.docker.com/storage/volumes/) which is persistent as long as you let the Docker deamon handle the data.
+
+But you can create a dump of the hets database and store it on you system.
+
+For this run:
+```
+docker exec -t docker_db_postgresql_1 pg_dump hets -c -U postgres > {your-hets-database-dump}.sql
+```
+#### Restore
+You can restore the hets database from a dump stored on your system.
+
+For this run:
+```
+cat {your-hets-database-dump}.sql | docker exec -i docker_db_postgresql_1 psql hets -U postgres
+```
 
 ## Useful commands
-* `./run-docker` to start the container with possibly previous build (press 'y')
-* `docker ps` to check if the containers are running
-* `docker-compose down` to shut down the containers
-* `docker exec -it docker_hets_1 bash` for running a bash shell in the Hets container, `docker_hets_1` is the name of the container
+* `docker ps` to check if which containers are running
+* `docker exec -it docker_hets_1 bash` for running a bash shell in the Hets container, `docker_hets_1` is the name of the container and can possibly differ if you chose a different name
 * `docker logs [Container name]` for reading STDOUT of a container
