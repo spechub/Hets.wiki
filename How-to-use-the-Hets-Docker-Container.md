@@ -79,6 +79,13 @@ Replace the corresponding section in the example file with the paths pointing to
 
 Each file must only contain the corresponding information (like the PostgreSQL password).
 
+#### First run of the PostgreSQL container
+
+If you start the PostgreSQL container for the first time or removed it's volume you need to execute the following command for Hets to work with the database:
+```
+docker exec -t docker_hets_1 hets-server --output-types=db --database-config=/etc/hets_db_postgresql.yml --database-subconfig=production --logic-graph
+```
+
 #### Starting the containers
 
 To start up both containers in detached mode run the following command:
