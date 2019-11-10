@@ -133,5 +133,12 @@ more on proving
     ```text
     curl -X POST -H "Content-Type: application/json" -d '{"format": "db", "goals": [{"node": "Nat__E1", "reasonerConfiguration": {"timeLimit": 10}}]}' "localhost:8000/prove/$(urlencode $HETS_LIB/Basic/Numbers.casl)/auto/full-theories/full-signatures?hets-libdirs=$(urlencode $HETS_LIB)"
     ```
+* GET `/folder`. Return a new unique folder where an user can upload files to (see `/uploadFile`)
+* POST `/uploadFile/codedFolder-iri/codedFileName-iri`. Upload a file via POST body to one of Hets upload folder (see `/folder`)
+  * Example call with curl:
+  ```
+  curl -X POST -H "Content-Type: text/plain" -d "$(cat /usr/lib/hets/hets-lib/Basic/Numbers.casl)" "localhost:8000/uploadFile/$(urlencode hetsUserFolder_4TXhXs)/$(urlencode Numbers.casl)?"
+  ``` 
+  * If you want to use the file with a prove call, encode the file t.e. `/tmp/hetsUserFolder_4TXhXs/Numbers.casl`
 
 see also [the old RESTful interface](https://github.com/spechub/Hets/wiki/old-RESTful-interface)
