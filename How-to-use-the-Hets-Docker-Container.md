@@ -1,6 +1,4 @@
-_Status 04.07.2019_
-
-__Disclaimer:__ the used Docker files are __not__ merged into the master branch yet, they can be found on the 1867-dockerfile branch.
+_Status 02.12.2019_
 
 -------
 
@@ -15,6 +13,9 @@ To use Hets as a standalone container you need to pull the container from [Docke
 ```
 docker pull spechub2/hets
 ```
+This pulls the `latest` tagged version of the Hets Docker image.
+
+If you wish to use a specific version of Hets, see the supported tag list on [Docker hub](https://hub.docker.com/r/spechub2/hets).
 ### Starting the container
 To start the container execute the following commands.
 
@@ -58,7 +59,7 @@ __Note__: All docker-compose commands __must__ be executed in the directory with
 
 #### Prepare the launch directory
 
-A `docker-compose.yml` file has been created and can be found in the Hets Repository under [Docker/docker-compose.yml](https://github.com/spechub/Hets/blob/1867-dockerfile/Docker/docker-compose.yml).
+A `docker-compose.yml` file has been created and can be found in the Hets Repository under [Docker/docker-compose.yml](https://github.com/spechub/Hets/blob/master/Docker/docker-compose.yml).
 
 Place it in the directory in which you wish to start the containers. In this directory needs to be a directory `hets_data` working in the same way like the [standalone Hets Container](https://github.com/spechub/Hets/wiki/How-to-use-the-Hets-Docker-Container/#1-hets-standalone-container).
 
