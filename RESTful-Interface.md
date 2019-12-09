@@ -90,6 +90,7 @@ more on proving
       "goals": [ // required
         {
           "node": "Nat__E1", // required
+          "translation": "" // the comorphism to use
           "conjecture": "ga_comm___+__", // optional, if left out, every conjecture will be proved on its own with this configuration
           "reasonerConfiguration": { // required
             "timeLimit": 10, // seconds // required
