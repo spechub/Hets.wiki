@@ -48,42 +48,7 @@
    * The possible `options` include translation=`translation` and format=xml, format=json, format=text or format=dol
  * GET /translations/`coded-iri`/`command-list`?`options`&node=`iri`. Get comorphisms for the node `iri` (or all nodes' translations, if no `iri` is given). We have no command to actually only translations one or all nodes yet (without proving or consistency-checking). (NOTE: The command `translations` was `translate` in previous versions of Hets)
  * GET /provers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get provers for the node `iri` (or all nodes' provers, if no `iri` is given). If translation is given, give those provers available after translation.
- * POST /prove/`coded-iri`/`command-list` with
-   * the following options in the request body:
-     * the above-mentioned `options`
-     * `node` an IRI
-     * `theorems` a list of goals to prove. If given, this requires `node` to be set.
-     * `axioms` a list of axioms to use for the proof
-     * `translation` the comorphism to use to translate to the target logic
-     * `prover` the prover to use
-     * `timeout` in seconds
-     * `include` (with value `true` or `false`) to include previously proven theorems as axioms for further theorems in the same request
-     * `includeDetails` (default: `true`) boolean to include the proof details in the response
-     * `includeProof` (default: `true`) boolean to include the prover output in the response
-   * The request body is expected to have the json format. Some sample requests are: 
-```sh
-curl -X POST -H "Content-Type: application/json" -d '{"format": "xml"}' http://localhost:8000/prove/http%3A%2F%2Fontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
-curl -X POST -H "Content-Type: application/json" -d '{"format": "json", "axioms": ["irreflexive", "transitive"], "theorems": ["asymmetric"], "node": "strict_partial_order", "includeProof": "false"}' http://localhost:8000/prove/http%3A%2F%2Fontohub.org%2Fdefault%2Fpartial_order%3Fstrict_partial_order
-```
-   * The response is either formatted in XML (default) or JSON and contains
-    * information on each node with proven theorems
-      * node name
-    * proof goals that hets worked on
-      * goal name
-      * result of the proof attempt
-      * details (optional)
-      * used prover
-      * used tactic script
-      * the proof tree
-      * time taken on the proof (different formats)
-      * axioms used
-      * the prover output (optional)
-
-* GET /consistency-checkers/`coded-iri`/`command-list`?`options`&node=`iri`&translation=`iri`. Get consistency checkers for the node `iri` (or all nodes' consistency checkers, if no `iri` is given). If translation is given, give those consistency checkers available after translation.
- * GET /consistency-check/`coded-iri`/`command-list`?`options`&node=`iri`&consistency-checker=`name`&translation=`iri`&timeout=`secs`. Call the given consistency checker (or the first one if not given) on the given node (or all nodes, if non is given) using the given (or first) comorphism and the other optional parameters.
-
-more on proving
-* POST `/prove/coded-iri/command-list` is for invoking a prover on a proof goal. It accepts the following request body
+ * POST `/prove/coded-iri/command-list` is for invoking a prover on a proof goal. It accepts the following request body
     ```text
     {
       "format": "json", // or "xml" or "db" //optional
