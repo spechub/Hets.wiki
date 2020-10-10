@@ -97,9 +97,8 @@ There are various standalone versions covering specific aspects of Hets:
 
 ## Profiling
 
-In order to translate hets with profiling, move away the uni and programatica directories. In the `Makefile` uncomment `HC_PROFILE` and translate all packages with profiling by adding `-p` following `configure` of cabal's `Setup`. Unregister the packages manually or `make package_clean` before `make`. (When switching off profiling later on, the packages don't need to be recompiled again.)
-
-Also comment out `HAXML_PACKAGE` and `-DCASLEXTENSIONS` if it's not needed. (Translated uni with profiling has not been tested yet.) The resulting hets binary now creates a file `hets.prof` for inspection if executed with additional final arguments `+RTS -p`.
+In order to translate hets with profiling, move away the uni and programatica directories. In the `Makefile` uncomment `HC_PROFILE` (as indicated there).
+Also, at the end of `var.mk`, comment out `HAXML_PACKAGE`, `-DCASLEXTENSIONS` and `GTK_PACKAGE` if it's not needed. (Translated uni with profiling has not been tested yet.) The resulting hets binary now creates a file `hets.prof` for inspection if executed with additional final arguments `+RTS -p`.
 
 ```
 hets -v2 -o prf Basic/Numbers.casl +RTS -p
