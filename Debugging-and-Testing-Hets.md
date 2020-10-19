@@ -97,12 +97,23 @@ There are various standalone versions covering specific aspects of Hets:
 
 ## Profiling
 
-In order to translate hets with profiling, move away the uni and programatica directories. In the `Makefile` uncomment `HC_PROFILE` (as indicated there).
-Also, at the end of `var.mk`, comment out `HAXML_PACKAGE`, `-DCASLEXTENSIONS` and `GTK_PACKAGE` if it's not needed. (Translated uni with profiling has not been tested yet.) The resulting hets binary now creates a file `hets.prof` for inspection if executed with additional final arguments `+RTS -p`.
-
+In order to translate hets with profiling, move away the uni and programatica directories. 
+Call
+```
+make PROFILE=on restack
+make PROFILE=on hets         # or hets_server
+```
+The resulting hets binary now creates a file `hets.prof` for inspection if executed with additional final arguments `+RTS -p`.
 ```
 hets -v2 -o prf Basic/Numbers.casl +RTS -p
 ```
+If ghc complains that a `dyn_o` file is missing, it can be necessary to call
+```
+make restack
+make hets         # or hets_server
+```
+beforehand.
+
 
 ## Quick Check
 
