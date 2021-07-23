@@ -114,6 +114,9 @@ make hets         # or hets_server
 ```
 beforehand.
 
+Additional Resources:
+- https://ghc.gitlab.haskell.org/ghc/doc/users_guide/profiling.html
+
 
 ## Quick Check
 
