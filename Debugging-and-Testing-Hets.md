@@ -116,6 +116,7 @@ beforehand.
 
 Additional Resources:
 - https://ghc.gitlab.haskell.org/ghc/doc/users_guide/profiling.html
+- https://www.fpcomplete.com/blog/2015/04/ghc-prof-flamegraph/
 
 
 ## Quick Check
