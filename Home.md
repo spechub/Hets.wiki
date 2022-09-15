@@ -4,6 +4,7 @@ Welcome to the Hets wiki!
 * [Visual studio code plugin](https://marketplace.visualstudio.com/items?itemName=spechub.hets-ide) for Hets (beta version)
 * [How to use the Hets Docker Container](https://github.com/spechub/Hets/wiki/How-to-use-the-Hets-Docker-Container)
 * [RESTful interface](https://github.com/spechub/Hets/wiki/RESTful-Interface)
+* [latest binary for master branch](http://hets.eu/latest/)
 
 ## Information for Hets developers
 * [Branching](https://github.com/spechub/Hets/wiki/Branching)
