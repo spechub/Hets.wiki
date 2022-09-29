@@ -31,7 +31,7 @@ end
 ```
 Either
 * store the into a file, say `pattern.dol`, [install Hets](https://hets.eu), and call `hets -g pattern.dol`. This will show a graph of different patterns. Right-click on the node at the bottom, and select Taxonomy graphs, then Concept graph. This will display the combined pattern as specified by `SemanticGenerateAndTrain`.
-* Alternatively, paste the above text into [the Hets online page](https://rest.hets.eu). Then, the graph of patterns will be displayed. (However, there is no display of the individual patterns yet.)
+* Alternatively, paste the above text into [the Hets online page](https://rest.hets.eu). Then, the graph of patterns will be displayed. You can click on the node at the bottom and get a textual representation of the combined pattern. (However, there is no display of the individual patterns yet.)
 
 ### References
 * M. van Bekkum, M. de Boer, F. van Harmelen, A. Meyer-Vitali, A. ten Teije, [Modular design patterns for hybrid learning and reasoning systems](https://doi.org/10.1007/s10489-021-02394-3), Appl. Intell. 51 (2021) 6528–6546.
