@@ -30,3 +30,6 @@ Portability :  <non-portable [list feature making the module non-portable] | por
 <detailed description, examples, literature, etc.>
 -}
 ```
+
+# Python
+The python parts of Hets follow [the Style Guide for Python Code](https://peps.python.org/pep-0008/).
