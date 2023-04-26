@@ -4,7 +4,7 @@ The code of HETS should follow the principles defined in the [Haskell programmin
 - If conflicting with a selector name (e.g. `name`), a function doing some computation to obtain the value should be prefixed with `get` (e.g. `getName`)
 - Type, type class, and constructor names are written in `UpperCamelCase`
 - For each top-level folder `SubModules/` there has to be top-level module `SubModule.hs` describing the content of the folder
-- Each module has to have [module description](https://haskell-haddock.readthedocs.io/en/latest/markup.html#the-module-description) at least including the license and a short description of the module. See [a template here](https://github.com/spechub/Hets/wiki/coding-conventions#starting-comment-template).
+- Each module has to have [module description](https://haskell-haddock.readthedocs.io/en/latest/markup.html#the-module-description) at least including the license and a short description of the module. See [a template here](#starting-comment-template).
 
 ## Starting comment template
 Minimum template:
