@@ -5,6 +5,7 @@ Welcome to the Hets wiki!
 * [How to use the Hets Docker Container](https://github.com/spechub/Hets/wiki/How-to-use-the-Hets-Docker-Container)
 * [RESTful interface](https://github.com/spechub/Hets/wiki/RESTful-Interface)
 * [latest binary for master branch](http://hets.eu/latest/)
+* [How to use the python library](https://github.com/spechub/Hets/wiki/python-library)
 
 ## Information for Hets developers
 * [Branching](https://github.com/spechub/Hets/wiki/Branching)
